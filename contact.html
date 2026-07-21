@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact &amp; devis — SERVICAM</title>
+<meta name="description" content="Demandez un devis transport : navettes de personnel, rotations de vrac, approvisionnement de chantier. Rabat & Casablanca — service client 0802 00 01 01.">
+<link rel="icon" type="image/svg+xml" href="assets/mark-dark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="nav-logo" aria-label="SERVICAM — accueil">
+      <img class="logo-dark" src="assets/lockup-dark.svg" alt="SERVICAM">
+    </a>
+    <ul class="nav-links">
+      <li><a href="metiers.html">Nos métiers</a></li>
+      <li><a href="entreprise.html">L'entreprise</a></li>
+      <li><a href="references.html">Références</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+    <a href="tel:0802000101" class="btn">0802 00 01 01
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 2h3l1.2 3.4-1.7 1.3a9.5 9.5 0 0 0 3.3 3.3l1.3-1.7L14 9.5v3a1.5 1.5 0 0 1-1.6 1.5C6.9 13.6 2.4 9.1 2 3.6A1.5 1.5 0 0 1 3.5 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero" aria-labelledby="page-title" style="padding-bottom:0">
+    <div class="container">
+      <p class="label" data-hero>Contact &amp; devis</p>
+      <h1 id="page-title" data-hero class="reveal">Décrivez votre besoin. <span class="outline-text">Nous planifions le reste.</span></h1>
+      <p class="intro reveal" data-hero>Navettes de personnel, rotations de vrac, approvisionnement de chantier — ou les trois. Nos équipes étudient chaque demande et reviennent vers vous avec une solution chiffrée.</p>
+    </div>
+  </section>
+
+  <section aria-label="Formulaire de devis" style="padding-top:72px">
+    <div class="container contact-grid">
+      <form id="quote-form" class="form-card reveal" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-nom">Nom complet <span class="req">*</span></label>
+            <input id="f-nom" name="nom" type="text" autocomplete="name" required>
+            <p class="error-msg"></p>
+          </div>
+          <div class="field">
+            <label for="f-societe">Société <span class="req">*</span></label>
+            <input id="f-societe" name="societe" type="text" autocomplete="organization" required>
+            <p class="error-msg"></p>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-email">E-mail professionnel <span class="req">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            <p class="error-msg"></p>
+          </div>
+          <div class="field">
+            <label for="f-tel">Téléphone <span class="req">*</span></label>
+            <input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required>
+            <p class="hint">Nous rappelons pendant les heures ouvrées.</p>
+            <p class="error-msg"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-besoin">Métier concerné <span class="req">*</span></label>
+          <select id="f-besoin" name="besoin" required>
+            <option value="">Choisissez…</option>
+            <option value="personnel">Transport de personnel</option>
+            <option value="vrac">Matériaux en vrac</option>
+            <option value="chantier">Logistique de chantier</option>
+            <option value="mixte">Plusieurs métiers</option>
+            <option value="carriere">Candidature spontanée</option>
+          </select>
+          <p class="error-msg"></p>
+        </div>
+        <div class="field">
+          <label for="f-message">Votre besoin <span class="req">*</span></label>
+          <textarea id="f-message" name="message" rows="5" placeholder="Sites concernés, effectifs ou volumes, fréquence, date de démarrage souhaitée…" required></textarea>
+          <p class="error-msg"></p>
+        </div>
+        <button type="submit" class="btn" style="width:100%;justify-content:center">Envoyer la demande
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="form-success" aria-live="polite">
+          <strong>Demande bien reçue.</strong> Nos équipes reviennent vers vous sous 24&nbsp;h ouvrées avec une première réponse. Pour un besoin urgent, appelez le 0802&nbsp;00&nbsp;01&nbsp;01.
+        </div>
+      </form>
+
+      <aside class="contact-aside">
+        <div class="card reveal">
+          <h3>Service client</h3>
+          <a class="tel" href="tel:0802000101">0802 00 01 01</a>
+          <p style="margin-top:12px"><a href="tel:+212537777593">+212 537 777 593</a><br>
+          <a href="mailto:info@servicam.ma">info@servicam.ma</a></p>
+        </div>
+        <div class="card reveal">
+          <h3>Rabat — Siège social</h3>
+          <p>Belle Résidence 5,<br>Av. Abderrahmane Al Ghafiki, Rabat</p>
+        </div>
+        <div class="card reveal">
+          <h3>Casablanca — Succursale</h3>
+          <p>11 Lot Hamza 2,<br>Sidi Maarouf, Casablanca</p>
+        </div>
+        <div class="card reveal" style="background:var(--surface);border:1px solid var(--line);color:var(--ink)">
+          <h3 style="color:var(--ink-muted)">Vous recrutez plutôt un emploi&nbsp;?</h3>
+          <p style="color:var(--ink-muted)">SERVICAM recrute conducteurs, mécaniciens, superviseurs et profils administratifs. Sélectionnez «&nbsp;Candidature spontanée&nbsp;» dans le formulaire.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/lockup-light.svg" alt="SERVICAM">
+        <p>Transporteur de vos projets. Mobilité des équipes et logistique BTP au Maroc, depuis plus de vingt ans.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="metiers.html">Nos métiers</a></li>
+          <li><a href="entreprise.html">L'entreprise</a></li>
+          <li><a href="references.html">Références</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rabat — Siège social</h4>
+        <address>Belle Résidence 5,<br>Av. Abderrahmane Al Ghafiki</address>
+      </div>
+      <div>
+        <h4>Casablanca — Succursale</h4>
+        <address>11 Lot Hamza 2,<br>Sidi Maarouf</address>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 SERVICAM S.A. Tous droits réservés.</span>
+      <span><a href="mailto:info@servicam.ma">info@servicam.ma</a> · <a href="tel:+212537777593">+212 537 777 593</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
