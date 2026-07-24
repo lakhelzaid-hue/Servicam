@@ -87,27 +87,29 @@ mm.add({
       defaults: { ease: "none" }
     });
 
+    /* Minibus faces LEFT, so it travels right-to-left:
+       it enters from the right edge and the world drifts right. */
     gsap.set(caps[0], { opacity: 0 });
-    gsap.set(".j-truck", { xPercent: -240 });
+    gsap.set(".j-truck", { xPercent: 220 });
+    gsap.set([".j-skyline", ".j-mid", ".j-dashes"], { xPercent: -50 });
 
-    /* Background layers drift left at different speeds (depth) */
-    tl.to(".j-skyline", { xPercent: -18 }, 0)
-      .to(".j-mid",     { xPercent: -34 }, 0)
-      .to(".j-dashes",  { xPercent: -60 }, 0)
+    tl.to(".j-skyline", { xPercent: -32 }, 0)
+      .to(".j-mid",     { xPercent: -16 }, 0)
+      .to(".j-dashes",  { xPercent: 0 }, 0)
       .to(".j-sun",     { yPercent: 26, opacity: 0.7 }, 0)
-      /* Act 1: empty road, headline owns the frame; truck drives in as copy fades */
+      /* Act 1: empty road, headline owns the frame; minibus drives in as copy fades */
       .to(".j-copy", { opacity: 0, y: -50, duration: 0.18 }, 0.10)
       .to(".j-truck", { xPercent: -50, duration: 0.30, ease: "power1.out" }, 0.06)
-      /* Act 2: three métier captions while truck holds and drifts */
+      /* Act 2: three métier captions while the minibus holds and drifts */
       .to(caps[0], { opacity: 1, duration: 0.05 }, 0.36)
       .to(caps[0], { opacity: 0, duration: 0.05 }, 0.54)
-      .to(".j-truck", { xPercent: -42, duration: 0.3 }, 0.40)
+      .to(".j-truck", { xPercent: -58, duration: 0.3 }, 0.40)
       .to(caps[1], { opacity: 1, duration: 0.05 }, 0.60)
       .to(caps[1], { opacity: 0, duration: 0.05 }, 0.76)
       .to(caps[2], { opacity: 1, duration: 0.05 }, 0.82)
       .to(caps[2], { opacity: 0, duration: 0.05 }, 0.96)
-      /* Act 3: truck exits right */
-      .to(".j-truck", { xPercent: 40, duration: 0.18, ease: "power1.in" }, 0.84);
+      /* Act 3: minibus exits left */
+      .to(".j-truck", { xPercent: -280, duration: 0.18, ease: "power1.in" }, 0.84);
 
     /* Progress bars fill per phase */
     bars.forEach((bar, i) => {
