@@ -156,10 +156,10 @@ header.on-hero:not(.scrolled) .nav-links a[aria-current="page"]{color:var(--crea
 .j-copy p.j-sub{margin-top:24px;font-size:18px;color:rgba(250,248,245,.82);max-width:52ch}
 .j-ctas{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
 .j-caption{
-  position:absolute;right:40px;bottom:22vh;width:min(360px,80vw);
+  position:absolute;right:40px;top:18vh;width:min(400px,80vw);
   color:var(--canvas);text-align:right;
 }
-.j-caption .cap{position:absolute;right:0;bottom:0;width:100%;opacity:0}
+.j-caption .cap{position:absolute;right:0;top:0;width:100%;opacity:0}
 .j-caption .idx{
   font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:.1em;
   color:var(--yellow);display:block;margin-bottom:8px;
@@ -476,7 +476,7 @@ footer ul a:hover{color:var(--yellow)}
   .proof-grid{grid-template-columns:1fr}
   .proof{padding:32px 0 0;border-left:none;border-top:1px solid var(--line-dark)}
   .proof:first-child{border-top:none}
-  .j-caption{right:24px;bottom:26vh}
+  .j-caption{right:24px;top:16vh}
 }
 @media (max-width:768px){
   .container{padding:0 24px}
