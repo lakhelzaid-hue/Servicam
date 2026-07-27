@@ -189,11 +189,22 @@ header.nav-open .nav-logo .logo-light{display:none}
 
 /* Static hero fallback (mobile / reduced motion) */
 .journey.static{height:auto}
-.journey.static .journey-pin{position:relative;height:auto;min-height:100vh;padding:160px 0 0}
-.journey.static .j-caption,.journey.static .j-progress,.journey.static .j-scrollhint{display:none}
-.journey.static .j-truck{position:relative;left:auto;bottom:auto;transform:none;margin:48px auto 0}
-.journey.static .j-copy{position:relative;top:auto}
-.journey.static .j-road{position:relative;margin-top:-4vh}
+.journey.static .journey-pin{
+  position:relative;height:auto;min-height:100dvh;
+  padding:130px 0 0;display:flex;flex-direction:column;
+}
+.journey.static .j-caption,.journey.static .j-progress,.journey.static .j-scrollhint,
+.journey.static .j-layer{display:none}
+.journey.static .j-sun{top:auto;bottom:6vh;transform:translateX(-50%)}
+.journey.static .j-copy{position:relative;top:auto;order:1}
+.journey.static .j-truck{
+  position:relative;left:auto;bottom:auto;transform:none;order:2;
+  margin:44px auto -6px;margin-top:auto;padding-top:44px;
+  width:min(88vw,560px);z-index:1;
+}
+.journey.static .j-road{position:relative;order:3;height:72px}
+.journey.static .j-dashes{width:100%;animation:dash-drift 14s linear infinite}
+@keyframes dash-drift{to{transform:translateX(-140px)}}
 
 /* ---------- Page hero (interior pages) ---------- */
 .page-hero{padding:200px 0 96px;position:relative}
@@ -528,6 +539,13 @@ footer ul a:hover{color:var(--yellow)}
   .timeline::before{left:0}
   .j-copy{top:12vh}
   .j-truck{width:min(88vw,520px)}
+}
+@media (max-width:480px){
+  .stats-grid{grid-template-columns:1fr}
+  .stat{border-left:none;padding-left:0;padding-top:32px}
+  .metier{grid-template-columns:44px 1fr}
+  .foot-grid{gap:40px}
+  h2{font-size:clamp(26px,7vw,34px)}
 }
 @media (prefers-reduced-motion:reduce){
   .marquee-track{animation:none}
