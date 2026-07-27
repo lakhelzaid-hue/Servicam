@@ -12,6 +12,21 @@ if (header) {
   });
 }
 
+/* Mobile menu */
+const burger = document.querySelector(".nav-burger");
+if (burger && header) {
+  burger.addEventListener("click", () => {
+    const open = header.classList.toggle("nav-open");
+    burger.setAttribute("aria-expanded", open);
+  });
+  header.querySelectorAll(".nav-links a").forEach(a => {
+    a.addEventListener("click", () => {
+      header.classList.remove("nav-open");
+      burger.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
 const mm = gsap.matchMedia();
 
 mm.add({

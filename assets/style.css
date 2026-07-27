@@ -88,10 +88,10 @@ header.site-header.scrolled{
    show the light lockup and light links until scrolled. */
 .nav-logo .logo-dark{display:block}
 .nav-logo .logo-light{display:none}
-header.on-hero:not(.scrolled) .nav-logo .logo-dark{display:none}
-header.on-hero:not(.scrolled) .nav-logo .logo-light{display:block}
-header.on-hero:not(.scrolled) .nav-links a{color:var(--canvas)}
-header.on-hero:not(.scrolled) .nav-links a[aria-current="page"]{color:var(--cream-tint)}
+header.on-hero:not(.scrolled):not(.nav-open) .nav-logo .logo-dark{display:none}
+header.on-hero:not(.scrolled):not(.nav-open) .nav-logo .logo-light{display:block}
+header.on-hero:not(.scrolled):not(.nav-open) .nav-links a{color:var(--canvas)}
+header.on-hero:not(.scrolled):not(.nav-open) .nav-links a[aria-current="page"]{color:var(--cream-tint)}
 .nav-links{display:flex;gap:36px;list-style:none}
 .nav-links a{
   font-family:var(--font-display);font-size:15px;font-weight:500;
@@ -104,8 +104,16 @@ header.on-hero:not(.scrolled) .nav-links a[aria-current="page"]{color:var(--crea
 .nav-links a:hover::after,.nav-links a[aria-current="page"]::after{width:100%}
 .nav-links a[aria-current="page"]{color:var(--aubergine);font-weight:600}
 .nav .btn{padding:13px 26px;font-size:15px}
-.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
-.nav-burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.3s}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:10px;min-width:44px;min-height:44px}
+.nav-burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:transform .3s,opacity .3s;border-radius:2px}
+header.on-hero:not(.scrolled):not(.nav-open) .nav-burger span{background:var(--canvas)}
+header.nav-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.nav-open .nav-burger span:nth-child(2){opacity:0}
+header.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* Mobile dropdown panel */
+header.nav-open{background:var(--canvas);box-shadow:0 1px 0 var(--line)}
+header.nav-open .nav-logo .logo-dark{display:block}
+header.nav-open .nav-logo .logo-light{display:none}
 
 /* ---------- Journey hero (homepage) ---------- */
 .journey{position:relative;height:420vh;background:var(--aubergine-deep)}
@@ -481,17 +489,44 @@ footer ul a:hover{color:var(--yellow)}
   .proof:first-child{border-top:none}
   .j-caption{right:24px;top:16vh}
 }
+/* Nav collapses to burger below 1024px so links never wrap */
+@media (max-width:1023px){
+  /* Mobile navigation */
+  .nav-burger{display:block}
+  .nav>.btn{display:none}
+  .nav-links{display:none}
+  header.nav-open .nav-links{
+    display:flex;flex-direction:column;gap:4px;
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--canvas);
+    padding:16px 24px 28px;border-bottom:1px solid var(--line);
+    box-shadow:0 24px 40px rgba(51,33,66,.12);
+  }
+  header.nav-open .nav-links a{
+    display:block;padding:14px 0;font-size:18px;color:var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  header.nav-open .nav-links li:last-child a{border-bottom:none}
+}
+
 @media (max-width:768px){
   .container{padding:0 24px}
   section{padding:64px 0}
-  .nav-links{display:none}
   .page-hero{padding:140px 0 48px}
-  .page-hero-media .ratio{aspect-ratio:16/10}
-  .clients .container{flex-direction:column;align-items:flex-start;gap:24px}
+  .page-hero-media .ratio,.page-hero-media.full-bleed .ratio{aspect-ratio:16/10}
+  .marquee-track img{height:38px;max-width:140px}
+  .marquee-track{gap:40px}
+  .marquee-track span{font-size:20px}
+  .clients-more{text-align:left}
   .manifesto .container{padding-left:24px}
+  .manifesto .sig{justify-content:flex-start}
+  .metier p{grid-column:1/-1}
   .foot-grid,.values-grid,.clients-grid{grid-template-columns:1fr}
   .form-row{grid-template-columns:1fr}
   .form-card{padding:28px}
+  .proof-band{gap:28px;padding:24px 28px}
+  .cta-panel{border-radius:24px}
+  .timeline::before{left:0}
   .j-copy{top:12vh}
   .j-truck{width:min(88vw,520px)}
 }
