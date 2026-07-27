@@ -267,7 +267,7 @@ header.nav-open .nav-logo .logo-light{display:none}
 .manifesto blockquote strong{font-weight:500;box-shadow:inset 0 -0.35em var(--cream-tint)}
 .manifesto blockquote::before{content:"«\00a0";color:var(--yellow-deep)}
 .manifesto blockquote::after{content:"\00a0»";color:var(--yellow-deep)}
-.manifesto .sig{margin-top:40px;display:flex;align-items:center;gap:16px;justify-content:flex-end}
+.manifesto .sig{margin-top:40px;display:flex;align-items:center;gap:16px;justify-content:flex-start}
 .manifesto .sig img{height:30px}
 .manifesto .sig span{font-size:14px;color:var(--ink-muted)}
 
