@@ -484,6 +484,7 @@ footer ul a:hover{color:var(--yellow)}
   .page-hero{padding:160px 0 64px}
   .metier{grid-template-columns:60px 1fr;grid-template-rows:auto auto auto;gap:20px}
   .metier .media{grid-column:1/-1;max-width:520px}
+  .metier p{grid-column:1/-1;max-width:56ch}
   .metier-deep .grid{grid-template-columns:1fr;gap:48px}
   .metier-deep .media{position:relative;top:auto}
   .stats-grid{grid-template-columns:1fr 1fr}
